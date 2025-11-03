@@ -1,0 +1,133 @@
+.booking-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.booking-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.booking-card.upcoming {
+  border-left: 5px solid #2563eb;
+  background: linear-gradient(to right, rgba(37, 99, 235, 0.02) 0%, white 100%);
+}
+
+.booking-card.completed {
+  border-left: 5px solid #10b981;
+  background: linear-gradient(to right, rgba(16, 185, 129, 0.02) 0%, white 100%);
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.booking-id-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.booking-label {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.status-upcoming {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.status-confirmed {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-completed {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.booking-icon {
+  font-size: 28px;
+  color: #2563eb;
+}
+
+.booking-content {
+  margin-bottom: 20px;
+}
+
+.booking-route {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 20px;
+}
+
+.route-icon {
+  color: #6b7280;
+}
+
+.booking-info-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+.booking-info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.booking-info-item svg {
+  color: #9ca3af;
+}
+
+.booking-seats {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.booking-visual {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  opacity: 0.06;
+}
+
+.booking-large-icon {
+  font-size: 100px;
+  color: #2563eb;
+}
+
+.booking-card.completed .booking-large-icon {
+  color: #10b981;
+}
