@@ -4,7 +4,7 @@ import axios from 'axios';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Alert from '../components/Alert';
-import { FaCreditCard, FaLock, FaCheckCircle } from 'react-icons/fa';
+import { FaCreditCard, FaWallet, FaPlane, FaCalendar, FaClock, FaChair, FaMapMarkerAlt, FaLock, FaCheckCircle } from 'react-icons/fa';
 import './Checkout.css';
 
 const Checkout = () => {
@@ -15,6 +15,11 @@ const Checkout = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('credit');
+  const [userInfo, setUserInfo] = useState({
+    fullName: '',
+    email: '',
+    phone: ''
+  });
   const [paymentDetails, setPaymentDetails] = useState({
     cardNumber: '',
     cardName: '',
@@ -26,6 +31,11 @@ const Checkout = () => {
     navigate('/');
     return null;
   }
+
+  const handleUserInfoChange = (e) => {
+    const { name, value } = e.target;
+    setUserInfo({ ...userInfo, [name]: value });
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -73,7 +83,7 @@ const Checkout = () => {
 
       <div className="checkout-content">
         <div className="container">
-          <h1>Checkout</h1>
+          <h1>Checkout & Payment</h1>
 
           <div className="checkout-grid">
             {/* Left - Payment Form */}

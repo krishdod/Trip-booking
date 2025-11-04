@@ -95,4 +95,46 @@ router.get('/:id', verifyToken, async (req, res) => {
   }
 });
 
+// @route   PUT /api/bookings/:id/cancel
+// @desc    Cancel a booking
+// @access  Private
+router.put('/:id/cancel', verifyToken, async (req, res) => {
+  try {
+    const booking = await Booking.findById(req.params.id);
+    
+    if (!booking) {
+      return res.status(404).json({ message: 'Booking not found' });
+    }
+
+    // Check if booking belongs to user
+    if (booking.userId.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: 'Access denied' });
+    }
+
+    // Check if already cancelled
+    if (booking.status === 'Cancelled') {
+      return res.status(400).json({ message: 'Booking already cancelled' });
+    }
+
+    // Update booking status
+    booking.status = 'Cancelled';
+    await booking.save();
+
+    // Return seats to trip
+    const trip = await Trip.findById(booking.tripId);
+    if (trip) {
+      trip.availableSeats += booking.seats.length;
+      await trip.save();
+    }
+
+    res.json({
+      message: 'Booking cancelled successfully',
+      booking
+    });
+  } catch (error) {
+    console.error('Cancel booking error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 module.exports = router;

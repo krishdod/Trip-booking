@@ -25,7 +25,12 @@ const TripDetails = () => {
   const fetchTripDetails = async () => {
     try {
       const response = await axios.get(`/api/trips/${id}`);
-      setTrip(response.data);
+      // Initialize bookedSeats if it doesn't exist
+      const tripData = {
+        ...response.data,
+        bookedSeats: response.data.bookedSeats || []
+      };
+      setTrip(tripData);
     } catch (error) {
       setError('Failed to load trip details. Please try again.');
       console.error('Error fetching trip:', error);
@@ -63,7 +68,7 @@ const TripDetails = () => {
       return;
     }
 
-    if (trip.bookedSeats.includes(seat)) {
+    if (trip.bookedSeats && trip.bookedSeats.includes(seat)) {
       return; // Seat already booked
     }
 
@@ -80,7 +85,7 @@ const TripDetails = () => {
   };
 
   const getSeatStatus = (seat) => {
-    if (trip.bookedSeats.includes(seat)) return 'booked';
+    if (trip.bookedSeats && trip.bookedSeats.includes(seat)) return 'booked';
     if (selectedSeats.includes(seat)) return 'selected';
     return 'available';
   };

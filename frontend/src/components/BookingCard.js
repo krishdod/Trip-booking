@@ -1,8 +1,13 @@
-import React from 'react';
-import { FaPlane, FaBus, FaCalendar, FaClock } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import { FaPlane, FaBus, FaCalendar, FaClock, FaTicketAlt, FaTimes } from 'react-icons/fa';
 import './BookingCard.css';
 
-const BookingCard = ({ booking, isUpcoming }) => {
+const BookingCard = ({ booking, isUpcoming, onCancelSuccess }) => {
+  const navigate = useNavigate();
+  const [cancelling, setCancelling] = useState(false);
+
   const formatDate = (date) => {
     return new Date(date).toLocaleDateString('en-US', { 
       year: 'numeric',
@@ -53,8 +58,63 @@ const BookingCard = ({ booking, isUpcoming }) => {
       <div className="booking-visual">
         <Icon className="booking-large-icon" />
       </div>
+
+      <div className="booking-footer">
+        <div className="booking-price">
+          <span className="price-label">Total Paid:</span>
+          <span className="price-value">${booking.totalPrice?.toFixed(2) || '0.00'}</span>
+        </div>
+        <div className="booking-actions">
+          <button 
+            className="btn-view-ticket"
+            onClick={handleViewTicket}
+          >
+            <FaTicketAlt /> View Ticket
+          </button>
+          {isUpcoming && booking.status !== 'Cancelled' && (
+            <button 
+              className="btn-cancel"
+              onClick={handleCancelBooking}
+              disabled={cancelling}
+            >
+              <FaTimes /> {cancelling ? 'Cancelling...' : 'Cancel'}
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   );
+
+  async function handleCancelBooking() {
+    if (!window.confirm('Are you sure you want to cancel this booking?')) {
+      return;
+    }
+
+    setCancelling(true);
+    try {
+      await axios.put(`/api/bookings/${booking._id}/cancel`);
+      alert('Booking cancelled successfully');
+      if (onCancelSuccess) {
+        onCancelSuccess();
+      }
+    } catch (error) {
+      console.error('Error cancelling booking:', error);
+      alert('Failed to cancel booking. Please try again.');
+    } finally {
+      setCancelling(false);
+    }
+  }
+
+  function handleViewTicket() {
+    navigate('/booking-confirmation', {
+      state: {
+        booking,
+        trip: booking.tripId,
+        selectedSeats: booking.seats,
+        totalPrice: booking.totalPrice
+      }
+    });
+  }
 };
 
 export default BookingCard;

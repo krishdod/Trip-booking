@@ -31,10 +31,17 @@ const TripCard = ({ trip }) => {
         {trip.image ? (
           <img 
             src={trip.image.startsWith('http') ? trip.image : `http://localhost:5500${trip.image}`} 
-            alt={trip.route} 
+            alt={trip.route}
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80';
+            }}
           />
         ) : (
-          <div className="trip-image-placeholder"></div>
+          <img 
+            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80" 
+            alt={trip.route}
+          />
         )}
       </div>
 

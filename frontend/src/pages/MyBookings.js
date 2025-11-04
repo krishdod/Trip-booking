@@ -45,7 +45,12 @@ const MyBookings = () => {
           ) : upcomingBookings.length > 0 ? (
             <div className="bookings-grid">
               {upcomingBookings.map(booking => (
-                <BookingCard key={booking._id} booking={booking} isUpcoming={true} />
+                <BookingCard 
+                  key={booking._id} 
+                  booking={booking} 
+                  isUpcoming={true}
+                  onCancelSuccess={fetchBookings}
+                />
               ))}
             </div>
           ) : (

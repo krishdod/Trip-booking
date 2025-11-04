@@ -24,6 +24,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
 # IDE
 .vscode/
 .idea/
